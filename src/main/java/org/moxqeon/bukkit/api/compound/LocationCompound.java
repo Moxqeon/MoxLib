@@ -6,7 +6,7 @@ import org.moxqeon.api.compound.ParsableCompound;
 
 /**
  * 坐标复合数据。
- *
+ * <p>
  * 用于在字符串与 Location 之间进行序列化与反序列化，
  * 依次存储世界名称、X、Y、Z、俯仰角（pitch）以及偏航角（yaw）。
  */

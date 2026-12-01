@@ -55,13 +55,12 @@ public final class MCStringUtil {
     }
 
     public static int getStandardGraphicalWidth(char c) {
-        if (StringUtil.isChineseChar(c)) return 9;
         if (c == 'I' || c == 't' || c == ' ') return 4;
         if (c == 'f' || c == 'k') return 5;
         if (c == 'i') return 2;
         if (c == 'l') return 3;
         if (String.valueOf(c).matches("\\w")) return 6;
-        throw new IllegalArgumentException();
+        return 9;
     }
 
     public static int getStandardGraphicalWidth(String string) {
