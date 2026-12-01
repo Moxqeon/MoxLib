@@ -3,12 +3,13 @@ package org.moxqeon.bukkit.module.persistent;
 import com.google.gson.JsonArray;
 import org.bukkit.persistence.PersistentDataAdapterContext;
 import org.bukkit.persistence.PersistentDataType;
+import org.jetbrains.annotations.NotNull;
 import org.moxqeon.util.EncodeUtil;
 import org.moxqeon.util.JsonUtil;
 
 /**
  * JsonArray 持久化数据类型。
- *
+ * <p>
  * 将 JsonArray 以 Base64 编码的字符串形式进行存储。
  */
 public class PersistentJsonArray implements PersistentDataType<String, JsonArray> {
@@ -26,12 +27,12 @@ public class PersistentJsonArray implements PersistentDataType<String, JsonArray
     }
 
     @Override
-    public String toPrimitive(JsonArray jsonArray, PersistentDataAdapterContext persistentDataAdapterContext) {
-        return EncodeUtil.base64Encode(JsonUtil.GSON.toJson(jsonArray));
+    public String toPrimitive(@NotNull JsonArray jsonArray, PersistentDataAdapterContext persistentDataAdapterContext) {
+        return EncodeUtil.encodeBase64(JsonUtil.GSON.toJson(jsonArray));
     }
 
     @Override
-    public JsonArray fromPrimitive(String s, PersistentDataAdapterContext persistentDataAdapterContext) {
-        return JsonUtil.PARSER.parse(EncodeUtil.base64Decode(s)).getAsJsonArray();
+    public JsonArray fromPrimitive(@NotNull String s, PersistentDataAdapterContext persistentDataAdapterContext) {
+        return JsonUtil.PARSER.parse(s.decodeBase64()).getAsJsonArray();
     }
 }

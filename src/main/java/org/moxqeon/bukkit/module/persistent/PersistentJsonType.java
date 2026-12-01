@@ -33,11 +33,11 @@ public abstract class PersistentJsonType<T> implements PersistentDataType<String
 
     @Override
     public String toPrimitive(T t, PersistentDataAdapterContext persistentDataAdapterContext) {
-        return EncodeUtil.base64Encode(JsonUtil.GSON.toJson(t));
+        return EncodeUtil.encodeBase64(JsonUtil.GSON.toJson(t));
     }
 
     @Override
     public T fromPrimitive(String s, PersistentDataAdapterContext persistentDataAdapterContext) {
-        return JsonUtil.GSON.fromJson(EncodeUtil.base64Decode(s), tClass);
+        return JsonUtil.GSON.fromJson(EncodeUtil.decodeBase64(s), tClass);
     }
 }

@@ -27,11 +27,11 @@ public class PersistentJsonObject implements PersistentDataType<String, JsonObje
 
     @Override
     public String toPrimitive(JsonObject jsonObject, PersistentDataAdapterContext persistentDataAdapterContext) {
-        return EncodeUtil.base64Encode(JsonUtil.GSON.toJson(jsonObject));
+        return EncodeUtil.encodeBase64(JsonUtil.GSON.toJson(jsonObject));
     }
 
     @Override
     public JsonObject fromPrimitive(String s, PersistentDataAdapterContext persistentDataAdapterContext) {
-        return JsonUtil.PARSER.parse(EncodeUtil.base64Decode(s)).getAsJsonObject();
+        return JsonUtil.PARSER.parse(EncodeUtil.decodeBase64(s)).getAsJsonObject();
     }
 }
