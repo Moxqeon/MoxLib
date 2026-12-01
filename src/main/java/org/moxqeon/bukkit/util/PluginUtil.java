@@ -26,7 +26,7 @@ public final class PluginUtil {
 
     public static IOResult write(Plugin plugin, String resourcePath, File file, Charset charset) {
         try (InputStream input = plugin.getResource(resourcePath)) {
-            if (input == null) return IOResult.FAILURE_WITH_NO_EX;
+            if (input == null) return IOResult.FAIL;
             return FileUtil.write(file, new String(input.readAllBytes(), charset), charset);
         } catch (IOException e) {
             throw new RuntimeException(e);
