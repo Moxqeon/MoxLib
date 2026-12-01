@@ -32,10 +32,10 @@ repositories {
 }
 
 dependencies {
-    api("systems.manifold:manifold-ext-rt:2026.1.16")
+    compileOnly("org.jetbrains:annotations:26.1.0")
     annotationProcessor("systems.manifold:manifold-ext:2026.1.16")
     api("de.tr7zw:item-nbt-api-plugin:2.12.3")
-    api("com.github.Moxqeon:MoxUtil:v1.1.0")
+    api("com.github.Moxqeon:MoxUtil:v1.0.3")
     api("org.java-websocket:Java-WebSocket:1.5.7")
     compileOnly("net.md-5:bungeecord-api:1.21-R0.4")
     compileOnly("io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT")
