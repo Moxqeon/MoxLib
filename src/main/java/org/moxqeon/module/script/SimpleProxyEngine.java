@@ -1,5 +1,6 @@
 package org.moxqeon.module.script;
 
+import org.bukkit.NamespacedKey;
 import org.jetbrains.annotations.NotNull;
 import org.yaml.snakeyaml.Yaml;
 
@@ -12,18 +13,8 @@ import java.util.Map;
 /**
  * 简单代理引擎。
  * <p>
- * 用于从 YAML 文件导入类映射。
  */
-public final class SimpleProxyEngine extends ProxyEngine {
-    public void importClass(@NotNull File yamlFile) throws ClassNotFoundException {
-        if (yamlFile.exists()) {
-            try (InputStream input = new FileInputStream(yamlFile)) {
-                Map<String, String> map = new Yaml().load(input);
-                importClass(map);
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
-    }
+public final class SimpleProxyEngine extends ProxyEngine<NamespacedKey> {
+
 
 }
