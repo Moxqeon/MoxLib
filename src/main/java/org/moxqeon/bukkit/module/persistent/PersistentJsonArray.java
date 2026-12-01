@@ -28,11 +28,11 @@ public class PersistentJsonArray implements PersistentDataType<String, JsonArray
 
     @Override
     public String toPrimitive(@NotNull JsonArray jsonArray, PersistentDataAdapterContext persistentDataAdapterContext) {
-        return EncodeUtil.encodeBase64(JsonUtil.GSON.toJson(jsonArray));
+        return JsonUtil.GSON.toJson(jsonArray).encodeBase64();
     }
 
     @Override
-    public JsonArray fromPrimitive(@NotNull String s, PersistentDataAdapterContext persistentDataAdapterContext) {
+    public JsonArray fromPrimitive(String s, PersistentDataAdapterContext persistentDataAdapterContext) {
         return JsonUtil.PARSER.parse(s.decodeBase64()).getAsJsonArray();
     }
 }
