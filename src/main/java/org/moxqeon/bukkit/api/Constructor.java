@@ -5,8 +5,8 @@ import org.bukkit.NamespacedKey;
 import org.moxqeon.util.StringUtil;
 
 /**
- * 键构造工具类。
- *
+ * 命名键构造工具类。
+ * <p>
  * 用于便捷地创建 Bukkit 的 NamespacedKey 与 Adventure 的 Key，
  * 支持可选地将命名空间与键转换为蛇形命名。
  */

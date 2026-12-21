@@ -8,6 +8,7 @@ import org.bukkit.event.entity.EntityDamageEvent;
 
 /**
  * 伤害管理器。
+ * <p>
  *
  * 监听实体伤害事件，对低于阈值的极小伤害进行统一处理。
  */
