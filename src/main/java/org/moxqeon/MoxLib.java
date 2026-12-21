@@ -18,7 +18,7 @@ import java.util.logging.Logger;
  * 在对应平台（Bukkit / Bungee）加载时进行初始化：创建数据目录与配置文件，
  * 并根据当前平台获取对应的日志记录器。
  */
-public class MoxLib implements PlatformPlugin {
+public final class MoxLib implements PlatformPlugin {
     @NotNull
     private final File dataFolder;
 
