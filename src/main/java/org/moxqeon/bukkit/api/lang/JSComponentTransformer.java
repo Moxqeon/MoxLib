@@ -1,5 +1,6 @@
 package org.moxqeon.bukkit.api.lang;
 
+import manifold.ext.props.rt.api.val;
 import net.kyori.adventure.text.Component;
 import org.moxqeon.bukkit.api.context.LanguageContext;
 import org.moxqeon.module.script.JavaScriptFunction;
@@ -11,9 +12,10 @@ import org.moxqeon.module.script.JavaScriptFunction;
  * 允许使用脚本动态处理本地化文本。
  */
 public class JSComponentTransformer implements ComponentTransformer {
-    private final JavaScriptFunction function;
 
-    public JSComponentTransformer(JavaScriptFunction function) {
+    @val JavaScriptFunction function;
+
+    public JSComponentTransformer( JavaScriptFunction function) {
         this.function = function;
     }
 
