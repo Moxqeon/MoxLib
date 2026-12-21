@@ -3,7 +3,7 @@ package org.moxqeon.bukkit.module.persistent;
 import org.bukkit.persistence.PersistentDataAdapterContext;
 import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
-import org.moxqeon.api.StringSerializable;
+import org.moxqeon.api.serialize.StringSerializable;
 
 /**
  * 简单持久化数据类型抽象类。
