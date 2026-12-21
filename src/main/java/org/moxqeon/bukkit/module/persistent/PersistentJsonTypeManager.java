@@ -1,9 +1,6 @@
 package org.moxqeon.bukkit.module.persistent;
 
-import org.bukkit.persistence.PersistentDataType;
 import org.jetbrains.annotations.NotNull;
-import org.moxqeon.module.reflect.Reflect;
-import org.moxqeon.bukkit.MoxBukkit;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,8 +17,8 @@ public final class PersistentJsonTypeManager {
         map.put(type.getClass(), type);
     }
 
-    public <T> PersistentJsonType<T> getType(@NotNull Class<? extends PersistentJsonType<T>> aClass) {
-        return Reflect.cast(map.get(aClass));
+    public  PersistentJsonType<?> getType(@NotNull Class<?> aClass) {
+        return map.get(aClass);
     }
 
 }

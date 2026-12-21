@@ -3,7 +3,6 @@ package org.moxqeon.bukkit.util;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.moxqeon.module.reflect.Reflect;
 
 import java.util.function.Consumer;
 
@@ -24,7 +23,7 @@ public final class ItemUtil {
     }
 
     public static <T extends ItemMeta> T editMeta(ItemStack itemStack, Class<T> tClass, Consumer<T> consumer) {
-        T meta = Reflect.cast(itemStack.getItemMeta(), tClass);
+        T meta = tClass.cast(itemStack.getItemMeta());
         consumer.accept(meta);
         itemStack.setItemMeta(meta);
         return meta;
