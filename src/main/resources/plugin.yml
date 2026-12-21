@@ -1,6 +1,6 @@
 name: MoxLib
 main: org.moxqeon.bukkit.MoxBukkit
-api-version: 1.16
+api-version: 1.20
 version: ${version}
 author: Moxqeon
 depend:
