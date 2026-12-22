@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.github.Moxqeon"
-version = "1.2.2"
+version = "1.2.3"
 
 repositories {
     maven {
@@ -71,11 +71,20 @@ tasks {
     }
     javadoc {
         options.encoding = "UTF-8"
+        exclude("extensions")
     }
 }
 
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
     }
 }
