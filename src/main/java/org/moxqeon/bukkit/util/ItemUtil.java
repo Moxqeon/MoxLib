@@ -22,11 +22,4 @@ public final class ItemUtil {
         return material == Material.POTION || material == Material.SPLASH_POTION
                 || material == Material.LINGERING_POTION;
     }
-
-    public static <T extends ItemMeta> T editMeta(@NotNull ItemStack itemStack, @NotNull Class<T> tClass, @NotNull Consumer<T> consumer) {
-        T meta = tClass.cast(itemStack.getItemMeta());
-        consumer.accept(meta);
-        itemStack.setItemMeta(meta);
-        return meta;
-    }
 }
