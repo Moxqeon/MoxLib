@@ -1,6 +1,7 @@
 package org.moxqeon.bukkit.util;
 
 import org.bukkit.configuration.ConfigurationSection;
+import org.jetbrains.annotations.NotNull;
 import org.moxqeon.api.placeholder.Placeholder;
 
 /**
@@ -14,7 +15,7 @@ public final class PlaceholderUtil {
         throw new IllegalStateException();
     }
 
-    public static Placeholder<?> getPlaceholder(ConfigurationSection config, String key) {
+    public static Placeholder<?> getPlaceholder(@NotNull ConfigurationSection config, @NotNull String key) {
         return Placeholder.fromString(config.getString(key));
     }
 }

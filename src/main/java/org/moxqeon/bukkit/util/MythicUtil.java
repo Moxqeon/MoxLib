@@ -17,6 +17,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
+import org.jetbrains.annotations.NotNull;
 import org.moxqeon.bukkit.api.Constructor;
 
 import java.util.HashSet;
@@ -24,7 +25,7 @@ import java.util.Optional;
 
 /**
  * MythicMobs 相关工具类。
- *
+ * <p>
  * 提供神话生物类型判断、等级获取、技能冷却查询、技能释放
  * 以及 MythicMob 配置读取等辅助方法。
  */
@@ -36,26 +37,26 @@ public final class MythicUtil {
         throw new IllegalStateException();
     }
 
-    public static boolean isMythicMob(Entity entity, String type) {
+    public static boolean isMythicMob(@NotNull Entity entity, @NotNull String type) {
         String mobType = entity.getPersistentDataContainer()
                 .get(Constructor.namespacedKey(NAMESPACE, "type"), PersistentDataType.STRING);
         return mobType != null && mobType.equals(type);
     }
 
-    public static int getMobLevel(Entity entity) {
+    public static int getMobLevel(@NotNull Entity entity) {
         Integer mobLevel = entity.getPersistentDataContainer()
                 .get(Constructor.namespacedKey(NAMESPACE, "level"), PersistentDataType.INTEGER);
         return mobLevel != null ? mobLevel : 0;
     }
 
-    public static float cooldownInSeconds(Player player, String skillName) {
+    public static float cooldownInSeconds(@NotNull Player player, @NotNull String skillName) {
         Optional<Skill> optionalSkill = MythicBukkit.inst().getSkillManager().getSkill(skillName);
         if (optionalSkill.isEmpty()) return -1f;
         MetaSkill skill = (MetaSkill) optionalSkill.get();
         return skill.getCooldown(new GenericCaster(BukkitAdapter.adapt(player)));
     }
 
-    public static boolean castMythicSkill(Player player, String skillName, float skillPower, int skillMana) {
+    public static boolean castMythicSkill(@NotNull Player player, @NotNull String skillName, float skillPower, int skillMana) {
         AbstractPlayer abstractPlayer = BukkitAdapter.adapt(player);
         GenericCaster caster = new GenericCaster(abstractPlayer);
         Optional<Skill> optionalSkill = MythicBukkit.inst().getSkillManager().getSkill(skillName);
@@ -76,19 +77,19 @@ public final class MythicUtil {
         } else return false;
     }
 
-    public static boolean castMythicSkill(Player player, String skillName, float skillPower) {
+    public static boolean castMythicSkill(@NotNull Player player, @NotNull String skillName, float skillPower) {
         return castMythicSkill(player, skillName, skillPower, 0);
     }
 
-    public static boolean castMythicSkill(Player player, String skillName, int skillMana) {
+    public static boolean castMythicSkill(@NotNull Player player, @NotNull String skillName, int skillMana) {
         return castMythicSkill(player, skillName, 1.0f, skillMana);
     }
 
-    public static boolean castMythicSkill(Player player, String skillName) {
+    public static boolean castMythicSkill(@NotNull Player player, @NotNull String skillName) {
         return castMythicSkill(player, skillName, 1.0f, 0);
     }
 
-    public static MythicConfig getConfig(MythicMob mobType, Plugin plugin) {
+    public static MythicConfig getConfig(@NotNull MythicMob mobType, @NotNull Plugin plugin) {
         return mobType.getConfig().getNestedConfig(plugin.getName());
     }
 }

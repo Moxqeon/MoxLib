@@ -24,7 +24,7 @@ import java.util.List;
  * 监听客户端移动数据包以判断玩家是否处于地面，将状态写入持久化数据容器，
  * 并按固定周期派发 PlayerLandEvent 玩家着地事件。
  */
-public class OnGroundFix implements PacketListener {
+public final class OnGroundFix implements PacketListener {
     private static final NamespacedKey ON_GROUND_KEY = Constructor.namespacedKey("moxlib", "on_ground");
 
     private final List<PlayerLandEvent> eventQueue = new ArrayList<>();

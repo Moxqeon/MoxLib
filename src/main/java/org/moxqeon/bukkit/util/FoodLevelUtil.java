@@ -1,11 +1,12 @@
 package org.moxqeon.bukkit.util;
 
 import org.bukkit.event.entity.FoodLevelChangeEvent;
+import org.jetbrains.annotations.NotNull;
 import org.moxqeon.bukkit.api.FoodLevelChangeType;
 
 /**
  * 饥饿值工具类。
- *
+ * <p>
  * 用于判断饥饿值变化事件的增减方向。
  */
 public final class FoodLevelUtil {
@@ -14,7 +15,7 @@ public final class FoodLevelUtil {
         throw new IllegalStateException();
     }
 
-    public static FoodLevelChangeType foodLevelChangeType(FoodLevelChangeEvent event) {
+    public static FoodLevelChangeType getFoodLevelChangeType(@NotNull FoodLevelChangeEvent event) {
         return event.getFoodLevel() < event.getEntity().getFoodLevel() ? FoodLevelChangeType.DOWN : FoodLevelChangeType.UP;
     }
 }

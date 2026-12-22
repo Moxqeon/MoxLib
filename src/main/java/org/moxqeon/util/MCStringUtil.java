@@ -2,13 +2,14 @@ package org.moxqeon.util;
 
 import com.google.common.base.Preconditions;
 import net.md_5.bungee.api.ChatColor;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.List;
 
 /**
  * Minecraft 字符串工具类。
- *
+ * <p>
  * 提供字符图形宽度计算、颜色格式化、原始文本转换与字符偏移等辅助功能。
  */
 public final class MCStringUtil {
@@ -63,13 +64,13 @@ public final class MCStringUtil {
         return 9;
     }
 
-    public static int getStandardGraphicalWidth(String string) {
+    public static int getStandardGraphicalWidth(@NotNull String string) {
         int result = 0;
         for (char c : string.toCharArray()) result += getStandardGraphicalWidth(c);
         return result;
     }
 
-    public static String toFormatted(String string) {
+    public static String toFormatted(@NotNull String string) {
         String str = string;
         str = ChatColor.translateAlternateColorCodes('&', str);
         List<String> colorTags = StringUtil.find(str, "<#[0-9a-fA-F]+>");
@@ -81,23 +82,23 @@ public final class MCStringUtil {
         return str;
     }
 
-    public static String toRaw(String string, boolean keepColorChar) {
+    public static String toRaw(@NotNull String string, boolean keepColorChar) {
         if (!keepColorChar) return string.replaceAll("§[0-9a-fA-fk-oK-ORr]", "");
-        return string.replaceAll("§0", "&0").replaceAll("§1", "&1").replaceAll("§2", "&2")
-                .replaceAll("§3", "&3").replaceAll("§4", "&4").replaceAll("§5", "&5")
-                .replaceAll("§6", "&6").replaceAll("§7", "&7").replaceAll("§8", "&8")
-                .replaceAll("§9", "&9").replaceAll("§[Aa]", "&a").replaceAll("§[Bb]", "&b")
+        return string.replace("§0", "&0").replace("§1", "&1").replace("§2", "&2")
+                .replace("§3", "&3").replace("§4", "&4").replace("§5", "&5")
+                .replace("§6", "&6").replace("§7", "&7").replace("§8", "&8")
+                .replace("§9", "&9").replaceAll("§[Aa]", "&a").replaceAll("§[Bb]", "&b")
                 .replaceAll("§[Cc]", "&c").replaceAll("§[Dd]", "&d").replaceAll("§[Ee]", "&e")
                 .replaceAll("§[Ff]", "&f").replaceAll("§[Kk]", "&k").replaceAll("§[Ll]", "&l")
                 .replaceAll("§[Mm]", "&m").replaceAll("§[Nn]", "&n").replaceAll("§[Oo]", "&o")
                 .replaceAll("§[Rr]", "&r").replaceAll("§[Xx]", "&x");
     }
 
-    public static String toRaw(String string) {
+    public static String toRaw(@NotNull String string) {
         return toRaw(string, false);
     }
 
-    public static String applyOffset(String string, int offset) {
+    public static String applyOffset(@NotNull String string, int offset) {
         return getOffset(offset) + string;
     }
 
@@ -108,8 +109,8 @@ public final class MCStringUtil {
             StringBuilder offsetString = new StringBuilder();
             Preconditions.checkArgument(offset != 0);
             int[] offsetMeta = new int[7];
+            int i = 7;
             if (offset > 0) {
-                int i = 7;
                 while (i > 0) {
                     i--;
                     int tmp = (int) Math.pow(2.0, (i + 4));
@@ -123,9 +124,7 @@ public final class MCStringUtil {
                     offset -= 8;
                     offsetString.append(offsetMap.get(8));
                 }
-                offsetString.append(offsetMap.get(offset));
             } else {
-                int i = 7;
                 while (i > 0) {
                     i--;
                     int tmp = (int) Math.pow(2.0, (i + 4)) * -1;
@@ -137,8 +136,8 @@ public final class MCStringUtil {
                     offset += 8;
                     offsetString.append(offsetMap.get(-8));
                 }
-                offsetString.append(offsetMap.get(offset));
             }
+            offsetString.append(offsetMap.get(offset));
             offsetCache.put(offset, offsetString.toString());
             return offsetString.toString();
         }

@@ -2,11 +2,12 @@ package org.moxqeon.bukkit.util;
 
 import org.bukkit.util.EulerAngle;
 import org.bukkit.util.Vector;
+import org.jetbrains.annotations.NotNull;
 import org.moxqeon.util.MathUtil;
 
 /**
  * 向量工具类。
- *
+ * <p>
  * 提供由绝对速度 / 朝向、欧拉角以及数组构造向量的辅助方法。
  */
 public final class VectorUtil {
@@ -23,7 +24,7 @@ public final class VectorUtil {
         return new Vector(x, y, z);
     }
 
-    public static Vector createVector(EulerAngle eulerAngle, double abs) {
+    public static Vector createVector(@NotNull EulerAngle eulerAngle, double abs) {
         double multiple = abs / Math.hypot(Math.hypot(eulerAngle.getX(), eulerAngle.getY()), eulerAngle.getZ());
         return new Vector(eulerAngle.getX() * multiple, eulerAngle.getY() * multiple, eulerAngle.getZ() * multiple);
     }
