@@ -1,8 +1,11 @@
 package org.moxqeon;
 
+import manifold.ext.props.rt.api.override;
+import manifold.ext.props.rt.api.val;
 import org.jetbrains.annotations.NotNull;
 import org.moxqeon.bukkit.MoxBukkit;
 import org.moxqeon.bungee.MoxBungee;
+import org.moxqeon.module.bridge.BridgeManager;
 import org.moxqeon.platform.Platform;
 import org.moxqeon.platform.PlatformPlugin;
 import org.moxqeon.platform.PlatformPluginAccessor;
@@ -19,11 +22,9 @@ import java.util.logging.Logger;
  * 并根据当前平台获取对应的日志记录器。
  */
 public final class MoxLib implements PlatformPlugin {
-    @NotNull
-    private final File dataFolder;
-
-    @NotNull
-    private final Logger logger;
+    @override @val final File dataFolder;
+    @override @val final Logger logger;
+    @val BridgeManager bridgeManager;
 
     public MoxLib(@NotNull Platform platform) {
         Platform.set(platform);
@@ -37,30 +38,17 @@ public final class MoxLib implements PlatformPlugin {
             case BUNGEE -> MoxBungee.instance().getLogger();
         };
         this.logger.info("Plugin load complete");
+        bridgeManager = new BridgeManager(platform);
     }
 
-    @Override
-    @NotNull
-    public File getDataFolder() {
-        return this.dataFolder;
-    }
-
-    @Override
-    @NotNull
-    public Logger getLogger() {
-        return this.logger;
-    }
-
-    @NotNull
-    public static PlatformPluginAccessor<MoxLib> getAccessor() {
+    @NotNull public static PlatformPluginAccessor<MoxLib> getAccessor() {
         return switch (Platform.get()) {
             case BUKKIT -> MoxBukkit.instance();
             case BUNGEE -> MoxBungee.instance();
         };
     }
 
-    @NotNull
-    public static MoxLib instance() {
-        return getAccessor().getAccess();
+    @NotNull public static MoxLib instance() {
+        return getAccessor().get();
     }
 }

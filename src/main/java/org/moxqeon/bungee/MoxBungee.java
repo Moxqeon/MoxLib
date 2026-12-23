@@ -1,10 +1,11 @@
 package org.moxqeon.bungee;
 
 import com.google.common.base.Preconditions;
+import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.plugin.Plugin;
 import org.jetbrains.annotations.NotNull;
 import org.moxqeon.MoxLib;
-import org.moxqeon.bungee.module.bridge.BridgeManager;
+import org.moxqeon.module.bridge.BridgeBungee;
 import org.moxqeon.platform.Platform;
 import org.moxqeon.platform.PlatformPluginAccessor;
 
@@ -19,7 +20,6 @@ public final class MoxBungee extends Plugin implements PlatformPluginAccessor<Mo
     private static MoxBungee instance;
     private MoxLib api;
     private Map<String, Object> config;
-    private BridgeManager bridgeManager;
 
     public static MoxBungee instance() {
         return Preconditions.checkNotNull(instance);
@@ -29,7 +29,8 @@ public final class MoxBungee extends Plugin implements PlatformPluginAccessor<Mo
         Preconditions.checkState((instance == null), "Plugin shouldn't be enabled multiple times");
         instance = this;
         api = new MoxLib(Platform.BUNGEE);
-        bridgeManager = new BridgeManager();
+        BridgeBungee bridge = api.bridgeManager.getBridge();
+        ProxyServer.getInstance().getPluginManager().registerListener(this, bridge);
     }
 
     public void onDisable() {
@@ -38,12 +39,8 @@ public final class MoxBungee extends Plugin implements PlatformPluginAccessor<Mo
 
     @NotNull
     @Override
-    public MoxLib getAccess() {
+    public MoxLib get() {
         return api;
     }
 
-    @NotNull
-    public BridgeManager getBridgeManager() {
-        return bridgeManager;
-    }
 }
