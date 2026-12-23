@@ -74,7 +74,7 @@ public final class MoxBukkit extends JavaPlugin implements PlatformPluginAccesso
 
     @NotNull
     @Override
-    public MoxLib getAccess() {
+    public MoxLib get() {
         return api;
     }
 }
