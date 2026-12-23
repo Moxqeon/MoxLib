@@ -1,5 +1,6 @@
 package org.moxqeon.platform;
 
+import com.google.common.base.Preconditions;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -13,15 +14,14 @@ public enum Platform {
     static Platform instance;
 
     public static void set(@NotNull Platform platform) {
-        instance = platform;
+        if (instance == null) instance = platform;
     }
 
-    @NotNull
-    public static Platform get() {
+    @NotNull public static Platform get() {
         return instance;
     }
 
-    boolean check(@NotNull Platform platform) {
-        return instance == platform;
+    public void check() {
+        Preconditions.checkState(instance == this, "Platform is not set to " + this);
     }
 }
