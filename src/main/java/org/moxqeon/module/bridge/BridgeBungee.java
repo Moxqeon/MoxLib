@@ -32,6 +32,7 @@ public final class BridgeBungee extends Bridge implements Listener {
         String json = EncodeUtil.decodeBase64(new String(event.getData(), StandardCharsets.UTF_8));
         BridgePack pack = JsonUtil.GSON.fromJson(json, BridgePack.class);
         channelMap.get(pack.channel).accept(pack.data);
+        event.setCancelled(true);
     }
 
     @Override public void registerChannel(@NotNull String channel, @NotNull Consumer<JsonObject> consumer) {
