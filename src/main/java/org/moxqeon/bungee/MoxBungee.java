@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNull;
 import org.moxqeon.MoxLib;
 import org.moxqeon.module.bridge.BridgeBungee;
 import org.moxqeon.platform.Platform;
-import org.moxqeon.platform.PlatformPluginAccessor;
+import org.moxqeon.platform.PlatformPluginSupplier;
 
 import java.util.Map;
 
@@ -16,7 +16,7 @@ import java.util.Map;
  * <p>
  * 负责初始化 API 与桥接管理器，并提供各模块管理器的访问入口。
  */
-public final class MoxBungee extends Plugin implements PlatformPluginAccessor<MoxLib> {
+public final class MoxBungee extends Plugin implements PlatformPluginSupplier<MoxLib> {
     private static MoxBungee instance;
     private MoxLib api;
     private Map<String, Object> config;

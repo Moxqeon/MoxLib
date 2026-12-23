@@ -8,7 +8,7 @@ import org.moxqeon.bungee.MoxBungee;
 import org.moxqeon.module.bridge.BridgeManager;
 import org.moxqeon.platform.Platform;
 import org.moxqeon.platform.PlatformPlugin;
-import org.moxqeon.platform.PlatformPluginAccessor;
+import org.moxqeon.platform.PlatformPluginSupplier;
 import org.moxqeon.util.FileUtil;
 
 import java.io.File;
@@ -41,7 +41,7 @@ public final class MoxLib implements PlatformPlugin {
         bridgeManager = new BridgeManager(platform);
     }
 
-    @NotNull public static PlatformPluginAccessor<MoxLib> getAccessor() {
+    @NotNull public static PlatformPluginSupplier<MoxLib> getAccessor() {
         return switch (Platform.get()) {
             case BUKKIT -> MoxBukkit.instance();
             case BUNGEE -> MoxBungee.instance();

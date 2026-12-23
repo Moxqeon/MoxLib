@@ -8,5 +8,5 @@ import java.util.function.Supplier;
  * <p>
  * 定义对指定平台插件实例 {@code P} 的访问能力。
  */
-public interface PlatformPluginAccessor<P extends PlatformPlugin> extends Supplier<P> {
+public interface PlatformPluginSupplier<P extends PlatformPlugin> extends Supplier<P> {
 }
