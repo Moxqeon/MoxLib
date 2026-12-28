@@ -38,7 +38,7 @@ public final class MoxLib implements PlatformPlugin {
             case BUNGEE -> MoxBungee.instance().getLogger();
         };
         this.logger.info("Plugin load complete");
-        bridgeManager = new BridgeManager(platform);
+        bridgeManager = new BridgeManager();
     }
 
     @NotNull public static PlatformPluginSupplier<MoxLib> getAccessor() {
