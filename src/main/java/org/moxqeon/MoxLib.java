@@ -28,16 +28,15 @@ public final class MoxLib implements PlatformPlugin {
 
     public MoxLib(@NotNull Platform platform) {
         Platform.set(platform);
-        this.dataFolder = new File(System.getProperty("user.dir"), FileUtil.SLASH + "plugins" + FileUtil.SLASH + "MoxLib");
-        FileUtil.createDir(this.dataFolder);
-        if (!getConfigFile().exists()) {
+        dataFolder = new File(System.getProperty("user.dir"), FileUtil.SLASH + "plugins" + FileUtil.SLASH + "MoxLib");
+        FileUtil.createDir(dataFolder);
+        if (!getConfigFile().exists())
             FileUtil.writeResource(getConfigFile(), MoxLib.class.getClassLoader(), "config.yml", StandardCharsets.UTF_8);
-        }
-        this.logger = switch (platform) {
+        logger = switch (platform) {
             case BUKKIT -> MoxBukkit.instance().getLogger();
             case BUNGEE -> MoxBungee.instance().getLogger();
         };
-        this.logger.info("Plugin load complete");
+        logger.info("Plugin load complete");
         bridgeManager = new BridgeManager();
     }
 
