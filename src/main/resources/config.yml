@@ -1,9 +1,9 @@
 Bukkit:
   Bridge:
-    Algorithm: "SHA256"
+    Algorithm: "SHA_256"
     Secret: "MoxLibBridgeSecret"
 
 Bungee:
   Bridge:
-    Algorithm: "SHA256"
+    Algorithm: "SHA_256"
     Secret: "MoxLibBridgeSecret"
