@@ -8,10 +8,7 @@ import org.moxqeon.bukkit.MoxBukkit;
 import org.moxqeon.module.bridge.Bridge;
 import org.moxqeon.module.bridge.BridgePack;
 import org.moxqeon.platform.Platform;
-import org.moxqeon.util.EncodeUtil;
-import org.moxqeon.util.JsonUtil;
 
-import java.nio.charset.StandardCharsets;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
@@ -23,7 +20,8 @@ public final class BridgeBukkit extends Bridge implements Supplier<MoxBukkit> {
         this.moxBukkit = moxBukkit;
     }
 
-    @Override public void sendPack(@NotNull BridgePack pack) {
+    @Override public void sendPack(@NotNull String dest, @NotNull BridgePack pack) {
+        Preconditions.checkArgument(dest.equals("proxy"), "Destination must be \"proxy\"");
         String channel = "bridge:${pack.channel}";
         Player player = Bukkit.getServer().getOnlinePlayers().stream().findFirst().orElse(null);
         if (player == null) return;

@@ -20,7 +20,7 @@ import java.security.MessageDigest;
 import java.util.function.Consumer;
 
 public abstract class Bridge {
-    public abstract void sendPack(@NotNull BridgePack pack);
+    public abstract void sendPack(@NotNull String dest, @NotNull BridgePack pack);
 
     public abstract void registerChannel(@NotNull String channel, @NotNull Consumer<BridgePack> handler);
 
